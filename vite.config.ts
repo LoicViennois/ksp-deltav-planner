@@ -109,6 +109,22 @@ export default defineConfig({
           // Font subsets for scripts the app does not use: the browser still
           // fetches them on demand through their unicode-range.
           '**/*-{cyrillic,greek,vietnamese}-*.woff2',
+          // Outer Planets Mod bodies (the only SVG planets): most visitors
+          // never turn the mod on, so they are cached on first use instead.
+          'planets/*.svg',
+        ],
+        runtimeCaching: [
+          {
+            // Workbox only matches a cross-origin URL from its start, so this
+            // stays on our own origin.
+            urlPattern: /\/planets\/[^/]+\.svg$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'opm-planets',
+              // Not content-hashed, so let a changed image through eventually.
+              expiration: { maxEntries: 20, maxAgeSeconds: 30 * 24 * 60 * 60 },
+            },
+          },
         ],
         navigateFallback: '/index.html',
       },
