@@ -152,7 +152,11 @@ export function AboutDialog({ open, onClose }: AboutDialogProps) {
               <External href="https://github.com/Kowgan/ksp_cheat_sheets/tree/master/delta_v_map_outer_planets">
                 Outer Planets Δv map
               </External>{' '}
-              by Kowgan, under the same license.
+              by Kowgan, and its body icons are rendered from textures of the{' '}
+              <External href="https://github.com/Poodmund/Outer-Planets-Mod">
+                Outer Planets Mod
+              </External>
+              , both under the same license.
             </p>
             <p>
               Map design by{' '}

@@ -21,7 +21,11 @@ export function OuterPlanetsToggle({
         title={HINT}
         className={`flex h-6 cursor-pointer items-center gap-2 text-sm font-semibold text-ink-soft transition select-none hover:text-ink has-checked:text-ink ${className ?? ''}`}
       >
-        <img src="/planets/sarnus.svg" alt="" className="size-5 shrink-0" />
+        <img
+          src="/planets/outer-planets/sarnus.webp"
+          alt=""
+          className="size-5 shrink-0"
+        />
         <span className="mr-1">Outer Planets Mod</span>
         <input
           type="checkbox"
