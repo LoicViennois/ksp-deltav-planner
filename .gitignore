@@ -33,6 +33,7 @@ yarn-error.log
 pnpm-debug.log*
 testem.log
 /typings
+.vercel
 
 # e2e
 /e2e/*.js
