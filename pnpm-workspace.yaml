@@ -7,3 +7,7 @@ allowBuilds:
 overrides:
   # workbox-build depends on glob ^11 (AbortSignal bypass, minimatch DoS)
   workbox-build>glob: ^14.0.6
+  # svgo still requires css-select ^6 and css-what ^7, which pull a vulnerable
+  # domutils. Remove once svgo moves to css-select 7.
+  svgo>css-select: ^7.0.0
+  svgo>css-what: ^8.1.0
