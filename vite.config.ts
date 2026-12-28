@@ -54,6 +54,50 @@ const matomo: Plugin = {
   ],
 };
 
+// Umami analytics, only in Vercel production builds, so that neither the dev
+// server, the e2e tests nor the previews count as visits.
+const umami: Plugin = {
+  name: 'umami',
+  apply: (_, { command }) =>
+    command === 'build' && process.env.VERCEL_ENV === 'production',
+  transformIndexHtml: () => [
+    {
+      tag: 'script',
+      injectTo: 'head',
+      // Drops the page view of a reload made by an update (see
+      // src/lib/auto-reload.ts). The flag stays for Vercel Analytics, which may
+      // run first and remove it, hence window.__wasAutoReload.
+      children: `
+      (function () {
+        var skippedAutoReload = false;
+        window.umamiBeforeSend = function (type, payload) {
+          if (!skippedAutoReload && type === 'event' && !payload.name &&
+              (document.documentElement.dataset.autoReload !== undefined ||
+               window.__wasAutoReload)) {
+            skippedAutoReload = true;
+            return false;
+          }
+          return payload;
+        };
+      })();
+    `,
+    },
+    {
+      tag: 'script',
+      injectTo: 'head',
+      attrs: {
+        defer: true,
+        src: 'https://track.loicviennois.com/script.js',
+        'data-website-id': '40ed7f9b-bcce-4c14-a87e-9d0d165d840c',
+        'data-domains': 'ksp.loicviennois.com',
+        'data-performance': 'true',
+        'data-do-not-track': 'true',
+        'data-before-send': 'umamiBeforeSend',
+      },
+    },
+  ],
+};
+
 export default defineConfig({
   define: {
     __COMMIT_SHA__: JSON.stringify(resolveCommitSha()),
@@ -64,6 +108,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     matomo,
+    umami,
     VitePWA({
       // Registered from src/lib/update.ts, which activates an update once the
       // page is hidden rather than on the spot.
